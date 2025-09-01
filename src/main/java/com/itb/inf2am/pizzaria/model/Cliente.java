@@ -40,10 +40,11 @@ public class Cliente {
     private String cidade;
 
 
-
-
     @Column(nullable = true, length = 4)
     private Integer logradouro;
+
+    @Column (nullable = false, length = 20)
+    private String funcao;
 
     @Transient
     private String message = "";
@@ -103,6 +104,7 @@ public class Cliente {
         }
     }
 
+
     public String getEndereco() {
         return endereco;
     }
@@ -143,6 +145,14 @@ public class Cliente {
 
     public void setTelefone(String telefone) {
         this.telefone = telefone;
+    }
+
+    // Getter
+    public String getFuncao() {
+        return funcao;
+    }
+    public void setFuncao(String funcao) {
+        this.funcao = funcao;
     }
 
     // MENSAGEM

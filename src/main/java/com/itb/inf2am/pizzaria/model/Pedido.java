@@ -23,10 +23,17 @@ public class Pedido {
     @Column(name = "descricaolivro")
     private String descricaoLivro;
 
+    public byte[] getImagemLivro() {
+        return imagemLivro;
+    }
+
+    public void setImagemLivro(byte[] imagemLivro) {
+        this.imagemLivro = imagemLivro;
+    }
+
     @Lob
     @Column(name = "imagemlivro")
     private byte[] imagemLivro;
-
 
     @Column(name = "correios")
     private String correios;
@@ -79,14 +86,6 @@ public class Pedido {
 
     public void setDescricaoLivro(String descricaoLivro) {
         this.descricaoLivro = descricaoLivro;
-    }
-
-    public byte[] getImagemLivro() {
-        return imagemLivro;
-    }
-
-    public void setImagemLivro(byte[] imagemLivro) {
-        this.imagemLivro = imagemLivro;
     }
 
     public String getEmailSolicitante() {

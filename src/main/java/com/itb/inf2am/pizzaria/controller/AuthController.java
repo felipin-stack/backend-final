@@ -47,7 +47,7 @@ public class AuthController {
         }
 
         String token = tokenService.generateToken(cliente);
-        return ResponseEntity.ok(new ResponseDTO(cliente.getNome(), token));
+        return ResponseEntity.ok(new ResponseDTO(cliente.getNome(), token, cliente.getFuncao()));
     }
 
     @PostMapping("/register")
@@ -71,6 +71,7 @@ public class AuthController {
         newCliente.setCidade(body.cidade());
         newCliente.setEndereco(body.endereco());
         newCliente.setLogradouro(body.logradouro());
+        newCliente.setFuncao(body.funcao());
 
 
 
@@ -79,6 +80,6 @@ public class AuthController {
         repository.save(newCliente);
 
         String token = tokenService.generateToken(newCliente);
-        return ResponseEntity.ok(new ResponseDTO(newCliente.getNome(), token));
+        return ResponseEntity.ok(new ResponseDTO(newCliente.getNome(), token, newCliente.getFuncao()));
     }
 }
